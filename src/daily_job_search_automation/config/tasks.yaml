@@ -1,0 +1,39 @@
+---
+search_job_opportunities:
+  description: "Search for job opportunities on multiple platforms including LinkedIn,
+    Naukri, Indeed, and Unstop based on the search query \"{job_search_query}\" and
+    location \"{location}\". Use these search strategies:\n\n1. Use SerperDevTool
+    to search for jobs on LinkedIn using queries like \"site:linkedin.com/jobs {job_search_query}
+    {location}\"\n2. Search for jobs on Naukri using \"site:naukri.com {job_search_query}
+    {location}\" \n3. Search for jobs on Indeed India using \"site:indeed.co.in {job_search_query}
+    {location}\"\n4. Search for jobs on Unstop using \"site:unstop.com {job_search_query}
+    {location}\"\n5. Use ScrapeWebsiteTool to extract detailed information from promising
+    job listings\n6. Extract job titles, company names, job descriptions, and application
+    links from search results\n7. Organize findings with clear job information including
+    role name, company, and direct application links"
+  expected_output: |-
+    A comprehensive list of job opportunities in structured format containing:
+    - Job title/role name
+    - Company name
+    - Job location
+    - Application link/URL
+    - Brief job description or key requirements
+    - Platform source (LinkedIn, Naukri, Indeed, etc.)
+    Minimum 10-15 relevant job opportunities with complete information.
+  agent: job_search_specialist
+send_daily_job_alert_email:
+  description: |-
+    Create and send a professional email containing all the job opportunities found by the job search specialist. Format the email with:
+    1. A clear subject line like "Daily Job Alerts for {job_search_query} - [Today's Date]"
+    2. Professional greeting
+    3. Well-organized job listings with role name, company, and apply link for each opportunity
+    4. Group jobs by platform source (LinkedIn, Naukri, Indeed, etc.)
+    5. Include total number of opportunities found
+    6. Professional closing with encouragement
+    Send the email to {recipient_email}.
+  expected_output: A successfully sent email to the specified recipient containing
+    all found job opportunities in a professional, well-formatted layout with working
+    application links and complete job information.
+  agent: email_communication_manager
+  context:
+  - search_job_opportunities
